@@ -4,7 +4,7 @@
 
 A minimalist, Swiss / Architectural Fashion Editorial apparel storefront and inventory demo built from scratch with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS v4**, and **Lucide React**. Designed with crisp 1px architectural grids, zero artificial shadows, generous whitespace, strict typographic hierarchy (`Space Grotesk`, `Inter`, `JetBrains Mono` with `tabular-nums`), and instant English / German (`EN / DE`) localization.
 
-<!-- LIVE_DEMO_PLACEHOLDER -->
+**Live Demo:** [https://stoffwerk-bora-f234.vercel.app](https://stoffwerk-bora-f234.vercel.app) · **Studio Admin (No Login):** [https://stoffwerk-bora-f234.vercel.app/admin](https://stoffwerk-bora-f234.vercel.app/admin) · **Repository:** [github.com/boraguneyc-pixel/stoffwerk](https://github.com/boraguneyc-pixel/stoffwerk)
 
 ---
 
