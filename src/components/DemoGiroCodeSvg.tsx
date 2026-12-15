@@ -15,7 +15,7 @@ export function DemoGiroCodeSvg({
   compact = false,
   label = "DEMO EPC-QR",
 }: DemoGiroCodeSvgProps) {
-  const size = compact ? 76 : 96;
+  const size = compact ? 78 : 96;
 
   // Deterministic geometric pattern (deliberately NOT a valid QR matrix)
   const cells: Array<[number, number]> = [
@@ -36,7 +36,7 @@ export function DemoGiroCodeSvg({
   ];
 
   return (
-    <div className="inline-flex flex-col items-center border border-[#111111]/20 bg-[#FFFFFF] p-2">
+    <div className="inline-flex shrink-0 flex-col items-center border border-[#3B82F6]/40 bg-[#F5F5F3] p-2">
       <svg
         width={size}
         height={size}
@@ -45,16 +45,16 @@ export function DemoGiroCodeSvg({
         aria-label={label}
         className="block"
       >
-        <rect x="0" y="0" width="18" height="18" fill="#FFFFFF" />
+        <rect x="0" y="0" width="18" height="18" fill="#F5F5F3" />
         {/* Stylized corner frames (non-standard geometry, non-scannable) */}
-        <rect x="1" y="1" width="4" height="4" fill="none" stroke="#111111" strokeWidth="0.9" />
-        <rect x="2.2" y="2.2" width="1.6" height="1.6" fill="#1D4E89" />
+        <rect x="1" y="1" width="4" height="4" fill="none" stroke="#0A0A0B" strokeWidth="0.9" />
+        <rect x="2.2" y="2.2" width="1.6" height="1.6" fill="#2563EB" />
 
-        <rect x="13" y="1" width="4" height="4" fill="none" stroke="#111111" strokeWidth="0.9" />
-        <rect x="14.2" y="2.2" width="1.6" height="1.6" fill="#1D4E89" />
+        <rect x="13" y="1" width="4" height="4" fill="none" stroke="#0A0A0B" strokeWidth="0.9" />
+        <rect x="14.2" y="2.2" width="1.6" height="1.6" fill="#2563EB" />
 
-        <rect x="1" y="13" width="4" height="4" fill="none" stroke="#111111" strokeWidth="0.9" />
-        <rect x="2.2" y="14.2" width="1.6" height="1.6" fill="#1D4E89" />
+        <rect x="1" y="13" width="4" height="4" fill="none" stroke="#0A0A0B" strokeWidth="0.9" />
+        <rect x="2.2" y="14.2" width="1.6" height="1.6" fill="#2563EB" />
 
         {/* Decorative matrix tiles */}
         {cells.map(([cx, cy]) => (
@@ -64,13 +64,13 @@ export function DemoGiroCodeSvg({
             y={cy}
             width="0.82"
             height="0.82"
-            fill="#111111"
-            opacity="0.85"
+            fill="#0A0A0B"
+            opacity="0.9"
           />
         ))}
 
         {/* Explicit DEMO stamp blocking QR decoding */}
-        <rect x="5.4" y="6.8" width="7.2" height="4.4" fill="#ECECE8" stroke="#111111" strokeWidth="0.35" />
+        <rect x="5.4" y="6.8" width="7.2" height="4.4" fill="#0A0A0B" stroke="#2563EB" strokeWidth="0.35" />
         <text
           x="9"
           y="9.7"
@@ -78,12 +78,12 @@ export function DemoGiroCodeSvg({
           fontSize="2.1"
           fontWeight="700"
           fontFamily="monospace"
-          fill="#111111"
+          fill="#F5F5F3"
         >
           DEMO
         </text>
       </svg>
-      <span className="mt-1 font-mono-tech text-[9px] uppercase tracking-[0.12em] text-[#5A5A56]">
+      <span className="mt-1 font-mono-tech text-[8.5px] font-semibold uppercase tracking-[0.12em] text-[#0A0A0B]">
         NON-SCANNABLE
       </span>
     </div>

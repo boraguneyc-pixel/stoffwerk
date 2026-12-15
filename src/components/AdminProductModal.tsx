@@ -168,37 +168,51 @@ export function AdminProductModal({
     onClose();
   }
 
+  const inputCls =
+    "mt-1 w-full border border-[#27272A] bg-[#18181B] px-3 py-2 text-xs text-[#F5F5F3] placeholder:text-[#71717A] focus:border-[#3B82F6] focus:outline-none";
+
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#111111]/60 p-3 sm:p-6"
+      className="fixed inset-0 z-50 flex justify-end bg-black/75 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label={editingProduct ? t.modalEditTitle : t.modalCreateTitle}
       onClick={onClose}
     >
-      <div
-        className="max-h-[92vh] w-full max-w-3xl overflow-y-auto border border-[#111111] bg-[#FFFFFF]"
+      <aside
+        className="flex h-full w-full max-w-[600px] flex-col border-l border-[#27272A] bg-[#121214] text-[#F5F5F3] shadow-2xl shadow-black/80"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-[#D8D8D2] bg-[#F7F7F5] px-6 py-4">
-          <h2 className="font-display text-xl font-medium tracking-tight">
-            {editingProduct ? t.modalEditTitle : t.modalCreateTitle}
-          </h2>
+        {/* Sticky Drawer Header */}
+        <div className="flex items-center justify-between border-b border-[#27272A] bg-[#0A0A0B] px-6 py-4">
+          <div>
+            <div className="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#3B82F6]">
+              {editingProduct ? editingProduct.sku : "NEW ARCHIVE SKU"}
+            </div>
+            <h2 className="mt-0.5 font-display text-lg font-semibold uppercase tracking-tight text-[#F5F5F3]">
+              {editingProduct ? t.modalEditTitle : t.modalCreateTitle}
+            </h2>
+          </div>
           <button
             type="button"
             onClick={onClose}
             aria-label={t.cancel}
-            className="flex h-8 w-8 items-center justify-center border border-[#D8D8D2] bg-[#FFFFFF] hover:border-[#111111] hover:bg-[#111111] hover:text-[#FFFFFF]"
+            className="flex h-8 w-8 items-center justify-center border border-[#27272A] bg-[#18181B] text-[#F5F5F3] transition-colors hover:border-[#52525B] hover:bg-[#27272A]"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-5 p-6">
+        {/* Scrollable Form Body */}
+        <form
+          id="sw-admin-product-form"
+          onSubmit={handleSubmit}
+          className="flex-1 space-y-5 overflow-y-auto p-6"
+        >
           {/* Row 1: Core Identifiers */}
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <label className="block font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#5A5A56]">
+              <label className="block font-mono-tech text-[10px] uppercase tracking-[0.12em] text-[#A1A1AA]">
                 {t.fieldSku}
               </label>
               <input
@@ -206,18 +220,49 @@ export function AdminProductModal({
                 type="text"
                 value={sku}
                 onChange={(e) => setSku(e.target.value)}
-                className="mt-1 w-full border border-[#D8D8D2] px-3 py-2 font-mono-tech text-xs uppercase focus:border-[#111111] focus:outline-none"
+                className={`${inputCls} font-mono-tech uppercase`}
               />
             </div>
 
+            <div className="grid grid-cols-2 gap-2">
+              <div>
+                <label className="block font-mono-tech text-[10px] uppercase tracking-[0.12em] text-[#A1A1AA]">
+                  {t.fieldPrice}
+                </label>
+                <input
+                  required
+                  type="number"
+                  min={1}
+                  step="0.5"
+                  value={price}
+                  onChange={(e) => setPrice(e.target.value)}
+                  className={`${inputCls} font-mono-tech`}
+                />
+              </div>
+              <div>
+                <label className="block font-mono-tech text-[10px] uppercase tracking-[0.12em] text-[#A1A1AA]">
+                  GSM
+                </label>
+                <input
+                  required
+                  type="number"
+                  min={80}
+                  max={800}
+                  value={gsm}
+                  onChange={(e) => setGsm(e.target.value)}
+                  className={`${inputCls} font-mono-tech`}
+                />
+              </div>
+            </div>
+
             <div>
-              <label className="block font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#5A5A56]">
+              <label className="block font-mono-tech text-[10px] uppercase tracking-[0.12em] text-[#A1A1AA]">
                 {t.fieldCategory}
               </label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value as Category)}
-                className="mt-1 w-full border border-[#D8D8D2] bg-[#FFFFFF] px-3 py-2 text-xs focus:border-[#111111] focus:outline-none"
+                className={inputCls}
               >
                 {CATEGORIES.map((cat) => (
                   <option key={cat} value={cat}>
@@ -228,13 +273,13 @@ export function AdminProductModal({
             </div>
 
             <div>
-              <label className="block font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#5A5A56]">
+              <label className="block font-mono-tech text-[10px] uppercase tracking-[0.12em] text-[#A1A1AA]">
                 {t.fieldFit}
               </label>
               <select
                 value={fit}
                 onChange={(e) => setFit(e.target.value as FitType)}
-                className="mt-1 w-full border border-[#D8D8D2] bg-[#FFFFFF] px-3 py-2 text-xs focus:border-[#111111] focus:outline-none"
+                className={inputCls}
               >
                 {FITS.map((f) => (
                   <option key={f} value={f}>
@@ -243,43 +288,12 @@ export function AdminProductModal({
                 ))}
               </select>
             </div>
-
-            <div className="grid grid-cols-2 gap-2">
-              <div>
-                <label className="block font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#5A5A56]">
-                  {t.fieldPrice}
-                </label>
-                <input
-                  required
-                  type="number"
-                  min={1}
-                  step="0.5"
-                  value={price}
-                  onChange={(e) => setPrice(e.target.value)}
-                  className="mt-1 w-full border border-[#D8D8D2] px-2.5 py-2 font-mono-tech text-xs focus:border-[#111111] focus:outline-none"
-                />
-              </div>
-              <div>
-                <label className="block font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#5A5A56]">
-                  GSM
-                </label>
-                <input
-                  required
-                  type="number"
-                  min={80}
-                  max={800}
-                  value={gsm}
-                  onChange={(e) => setGsm(e.target.value)}
-                  className="mt-1 w-full border border-[#D8D8D2] px-2.5 py-2 font-mono-tech text-xs focus:border-[#111111] focus:outline-none"
-                />
-              </div>
-            </div>
           </div>
 
           {/* Row 2: Localized Titles */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <label className="block font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#5A5A56]">
+              <label className="block font-mono-tech text-[10px] uppercase tracking-[0.12em] text-[#A1A1AA]">
                 {t.fieldNameEn}
               </label>
               <input
@@ -288,11 +302,11 @@ export function AdminProductModal({
                 value={nameEn}
                 onChange={(e) => setNameEn(e.target.value)}
                 placeholder="e.g. Heavy Brushed Wool Overshirt"
-                className="mt-1 w-full border border-[#D8D8D2] px-3 py-2 text-xs focus:border-[#111111] focus:outline-none"
+                className={inputCls}
               />
             </div>
             <div>
-              <label className="block font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#5A5A56]">
+              <label className="block font-mono-tech text-[10px] uppercase tracking-[0.12em] text-[#A1A1AA]">
                 {t.fieldNameDe}
               </label>
               <input
@@ -301,18 +315,18 @@ export function AdminProductModal({
                 value={nameDe}
                 onChange={(e) => setNameDe(e.target.value)}
                 placeholder="z.B. Schweres Woll-Overshirt"
-                className="mt-1 w-full border border-[#D8D8D2] px-3 py-2 text-xs focus:border-[#111111] focus:outline-none"
+                className={inputCls}
               />
             </div>
           </div>
 
           {/* Row 3: Color + Material */}
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-5">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <div>
-              <label className="block font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#5A5A56]">
+              <label className="block font-mono-tech text-[10px] uppercase tracking-[0.12em] text-[#A1A1AA]">
                 {t.fieldColorHex}
               </label>
-              <div className="mt-1 flex items-center gap-1.5 border border-[#D8D8D2] px-2 py-1">
+              <div className="mt-1 flex items-center gap-2 border border-[#27272A] bg-[#18181B] px-2 py-1 focus-within:border-[#3B82F6]">
                 <input
                   type="color"
                   value={colorHex}
@@ -323,52 +337,55 @@ export function AdminProductModal({
                   type="text"
                   value={colorHex}
                   onChange={(e) => setColorHex(e.target.value)}
-                  className="w-full font-mono-tech text-xs focus:outline-none"
+                  className="w-full bg-transparent font-mono-tech text-xs text-[#F5F5F3] focus:outline-none"
                 />
               </div>
             </div>
             <div>
-              <label className="block font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#5A5A56]">
+              <label className="block font-mono-tech text-[10px] uppercase tracking-[0.12em] text-[#A1A1AA]">
                 {t.fieldColorEn}
               </label>
               <input
                 type="text"
                 value={colorEn}
                 onChange={(e) => setColorEn(e.target.value)}
-                className="mt-1 w-full border border-[#D8D8D2] px-2.5 py-2 text-xs focus:border-[#111111] focus:outline-none"
+                className={inputCls}
               />
             </div>
             <div>
-              <label className="block font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#5A5A56]">
+              <label className="block font-mono-tech text-[10px] uppercase tracking-[0.12em] text-[#A1A1AA]">
                 {t.fieldColorDe}
               </label>
               <input
                 type="text"
                 value={colorDe}
                 onChange={(e) => setColorDe(e.target.value)}
-                className="mt-1 w-full border border-[#D8D8D2] px-2.5 py-2 text-xs focus:border-[#111111] focus:outline-none"
+                className={inputCls}
               />
             </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <label className="block font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#5A5A56]">
+              <label className="block font-mono-tech text-[10px] uppercase tracking-[0.12em] text-[#A1A1AA]">
                 {t.fieldMatEn}
               </label>
               <input
                 type="text"
                 value={matEn}
                 onChange={(e) => setMatEn(e.target.value)}
-                className="mt-1 w-full border border-[#D8D8D2] px-2.5 py-2 text-xs focus:border-[#111111] focus:outline-none"
+                className={inputCls}
               />
             </div>
             <div>
-              <label className="block font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#5A5A56]">
+              <label className="block font-mono-tech text-[10px] uppercase tracking-[0.12em] text-[#A1A1AA]">
                 {t.fieldMatDe}
               </label>
               <input
                 type="text"
                 value={matDe}
                 onChange={(e) => setMatDe(e.target.value)}
-                className="mt-1 w-full border border-[#D8D8D2] px-2.5 py-2 text-xs focus:border-[#111111] focus:outline-none"
+                className={inputCls}
               />
             </div>
           </div>
@@ -376,41 +393,41 @@ export function AdminProductModal({
           {/* Row 4: Descriptions */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <label className="block font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#5A5A56]">
+              <label className="block font-mono-tech text-[10px] uppercase tracking-[0.12em] text-[#A1A1AA]">
                 {t.fieldDescEn}
               </label>
               <textarea
-                rows={2}
+                rows={3}
                 value={descEn}
                 onChange={(e) => setDescEn(e.target.value)}
-                className="mt-1 w-full border border-[#D8D8D2] p-2.5 text-xs focus:border-[#111111] focus:outline-none"
+                className={inputCls}
               />
             </div>
             <div>
-              <label className="block font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#5A5A56]">
+              <label className="block font-mono-tech text-[10px] uppercase tracking-[0.12em] text-[#A1A1AA]">
                 {t.fieldDescDe}
               </label>
               <textarea
-                rows={2}
+                rows={3}
                 value={descDe}
                 onChange={(e) => setDescDe(e.target.value)}
-                className="mt-1 w-full border border-[#D8D8D2] p-2.5 text-xs focus:border-[#111111] focus:outline-none"
+                className={inputCls}
               />
             </div>
           </div>
 
           {/* Row 5: Per-Size Stock */}
-          <div className="border border-[#D8D8D2] bg-[#F7F7F5] p-3.5">
-            <div className="font-mono-tech text-[10px] uppercase tracking-[0.12em] text-[#5A5A56]">
+          <div className="border border-[#27272A] bg-[#0A0A0B] p-4">
+            <div className="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#A1A1AA]">
               {t.fieldSizeStock}
             </div>
             <div className="mt-2.5 grid grid-cols-5 gap-2">
               {activeSizes.map((sz) => (
                 <div
                   key={sz}
-                  className="border border-[#D8D8D2] bg-[#FFFFFF] p-2"
+                  className="border border-[#27272A] bg-[#18181B] p-2"
                 >
-                  <div className="font-mono-tech text-[10px] font-semibold text-[#5A5A56]">
+                  <div className="font-mono-tech text-[10px] font-semibold text-[#71717A]">
                     {sz}
                   </div>
                   <input
@@ -424,7 +441,7 @@ export function AdminProductModal({
                         [sz]: Math.max(0, Number(e.target.value) || 0),
                       }))
                     }
-                    className="mt-1 w-full border-t border-[#ECECE8] pt-1 font-mono-tech text-sm font-medium text-[#111111] focus:outline-none"
+                    className="mt-1 w-full border-t border-[#27272A] bg-transparent pt-1 font-mono-tech text-sm font-medium text-[#F5F5F3] focus:outline-none"
                   />
                 </div>
               ))}
@@ -433,10 +450,10 @@ export function AdminProductModal({
 
           {/* Row 6: Built-In Studio Image Preset Selector + URL */}
           <div>
-            <div className="font-mono-tech text-[10px] uppercase tracking-[0.12em] text-[#5A5A56]">
+            <div className="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#A1A1AA]">
               {t.fieldImagePreset}
             </div>
-            <div className="mt-2 grid grid-cols-5 gap-2 sm:grid-cols-10">
+            <div className="mt-2.5 grid grid-cols-5 gap-2">
               {STUDIO_IMAGE_PRESETS.map((preset) => {
                 const selected = image === preset.path;
                 return (
@@ -445,10 +462,10 @@ export function AdminProductModal({
                     type="button"
                     title={preset.label}
                     onClick={() => setImage(preset.path)}
-                    className={`relative aspect-[3/4] overflow-hidden border bg-[#EFECE6] transition-all ${
+                    className={`relative aspect-[3/4] overflow-hidden bg-[#EFECE6] transition-all ${
                       selected
-                        ? "border-[#1D4E89] ring-2 ring-[#1D4E89]"
-                        : "border-[#D8D8D2] opacity-80 hover:opacity-100"
+                        ? "ring-2 ring-[#3B82F6] ring-offset-2 ring-offset-[#121214]"
+                        : "opacity-75 ring-1 ring-white/15 hover:opacity-100"
                     }`}
                   >
                     <Image
@@ -464,36 +481,37 @@ export function AdminProductModal({
             </div>
 
             <div className="mt-3">
-              <label className="block font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#5A5A56]">
+              <label className="block font-mono-tech text-[10px] uppercase tracking-[0.12em] text-[#A1A1AA]">
                 {t.fieldImageUrl}
               </label>
               <input
                 type="text"
                 value={image}
                 onChange={(e) => setImage(e.target.value)}
-                className="mt-1 w-full border border-[#D8D8D2] px-3 py-2 font-mono-tech text-xs focus:border-[#111111] focus:outline-none"
+                className={`${inputCls} font-mono-tech`}
               />
             </div>
           </div>
-
-          {/* Actions */}
-          <div className="flex items-center justify-end gap-2 border-t border-[#D8D8D2] pt-4">
-            <button
-              type="button"
-              onClick={onClose}
-              className="border border-[#D8D8D2] bg-[#FFFFFF] px-4 py-2.5 font-mono-tech text-xs uppercase tracking-[0.08em] text-[#111111] hover:border-[#111111]"
-            >
-              {t.cancel}
-            </button>
-            <button
-              type="submit"
-              className="border border-[#111111] bg-[#111111] px-5 py-2.5 font-mono-tech text-xs uppercase tracking-[0.1em] text-[#FFFFFF] hover:border-[#1D4E89] hover:bg-[#1D4E89]"
-            >
-              {t.saveChanges}
-            </button>
-          </div>
         </form>
-      </div>
+
+        {/* Sticky Drawer Footer */}
+        <div className="flex items-center justify-end gap-2 border-t border-[#27272A] bg-[#0A0A0B] px-6 py-4">
+          <button
+            type="button"
+            onClick={onClose}
+            className="border border-[#27272A] bg-[#18181B] px-4 py-2.5 font-mono-tech text-xs uppercase tracking-[0.1em] text-[#F5F5F3] transition-colors hover:border-[#52525B]"
+          >
+            {t.cancel}
+          </button>
+          <button
+            type="submit"
+            form="sw-admin-product-form"
+            className="bg-[#F5F5F3] px-5 py-2.5 font-mono-tech text-xs font-semibold uppercase tracking-[0.12em] text-[#0A0A0B] transition-colors hover:bg-[#3B82F6] hover:text-[#F5F5F3]"
+          >
+            {t.saveChanges}
+          </button>
+        </div>
+      </aside>
     </div>
   );
 }

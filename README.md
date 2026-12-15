@@ -1,79 +1,80 @@
-# STOFFWERK — Independent Studio Apparel
+# STOFFWERK — Dark Atelier Apparel Archive
 
 > **Personal Demo / Portfolio Project · Fictional Apparel Brand · Zero backend · Data persists locally in `localStorage`**
 
-A minimalist, Swiss / Architectural Fashion Editorial apparel storefront and inventory demo built from scratch with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS v4**, and **Lucide React**. Designed with crisp 1px architectural grids, zero artificial shadows, generous whitespace, strict typographic hierarchy (`Space Grotesk`, `Inter`, `JetBrains Mono` with `tabular-nums`), and instant English / German (`EN / DE`) localization.
+A **Dark Atelier / Runway Noir** (SSENSE × Acne Studios Dark Archive) apparel storefront and client-side operations console built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS v4**, and **Lucide React**. Engineered with obsidian matte surfaces (`#0A0A0B` / `#121214`), razor-sharp Zinc hairlines (`#27272A`), luminous alabaster studio photography plates (`#EFECE6`), monumental display typography (`Syne`, `Inter`, `JetBrains Mono` with `tabular-nums`), and instant English / German (`EN / DE`) localization.
 
 **Live Demo:** [https://stoffwerk.vercel.app](https://stoffwerk.vercel.app) · **Studio Admin (No Login):** [https://stoffwerk.vercel.app/admin](https://stoffwerk.vercel.app/admin) · **Repository:** [github.com/boraguneyc-pixel/stoffwerk](https://github.com/boraguneyc-pixel/stoffwerk)
 
 ---
 
-## Design System & Visual Direction
+## Design System & Dark Atelier Architecture
 
 | Token | Hex | Role |
 | :--- | :--- | :--- |
-| **Gallery Alabaster** | `#F7F7F5` | Primary page canvas |
-| **Studio White** | `#FFFFFF` | Cards, panels, modals, inputs |
-| **Stone Band** | `#ECECE8` | Secondary structural bands, filter strip, footer |
-| **Charcoal Ink** | `#111111` | Primary text, hairline borders, primary actions |
-| **Muted Graphite** | `#5A5A56` | Secondary copy, metadata labels |
-| **Workwear Indigo** | `#1D4E89` | Editorial accents, active size/shipping indicators, SEPA badges |
-| **Studio Alert** | `#B83B2A` | Low-stock (`≤ 2`) and sold-out size alerts, destructive confirmations |
+| **Obsidian Noir** | `#0A0A0B` | Primary canvas, frameless gallery backdrop, console ground |
+| **Matte Graphite** | `#121214` / `#18181B` | Sticky index sidebar, slide-over drawers, modals, KPI cards, inputs |
+| **Zinc Hairline** | `#27272A` / `#52525B` | 1px structural borders & hover dividers |
+| **Chalk Bone** | `#F5F5F3` | Primary typography, high-contrast CTAs, active locale switch |
+| **Muted Pewter** | `#A1A1AA` | Secondary editorial copy, technical labels, metadata |
+| **Electric Workwear Cobalt** | `#3B82F6` / `#2563EB` | Active filter states, Look Index pins, DHL GoGreen bar, SEPA & `DEMO10` accents |
+| **Signal Vermilion** | `#EF4444` | Low-stock (`≤ 2`) and sold-out size alerts, 2-click destructive confirmations |
+| **Alabaster Lightbox Plate** | `#EFECE6` | Natural studio garment backdrop creating gallery lightbox contrast on `#0A0A0B` |
 
-- **Typography (`next/font/google`):** `Space Grotesk` (headings), `Inter` (body copy), `JetBrains Mono` (`tabular-nums` for SKUs, GSM weights, measurements, sizes, prices, and order references).
-- **Studio Visuals:** 1 bespoke architectural editorial lookbook hero (`hero-editorial.webp`) + 10 cohesive 3:4 ghost-mannequin studio garment packshots (`public/images/sw-*.webp`).
+- **Typography (`next/font/google`):** `Syne` (monumental uppercase editorial display & section headings), `Inter` (clean body prose and garment titles), `JetBrains Mono` (`tabular-nums` for SKUs, GSM weights, measurements, sizes, prices, and `SW-DEMO-XXXX` order references).
+- **Studio Visuals:** 1 full-bleed architectural editorial lookbook photograph (`public/images/hero-editorial.webp`) + 10 cohesive 3:4 studio garment packshots (`public/images/sw-*.webp`) displayed framelessly as high-contrast gallery plates.
 
 ---
 
-## Key Features
+## Layout & Key Features
 
-### 1. Storefront & Product Experience (`/` & `/product/[id]`)
-- **Multi-Dimensional Filtering:** Category tabs (`Outerwear`, `Tops`, `Knitwear`, `Trousers`, `Accessories`), **per-size availability filter (`XS`, `S`, `M`, `L`, `XL`, `OS`)**, interactive **color swatch palette**, live search (title, SKU, fabric, GSM, colorway), **In stock only** toggle, **Saved / Wishlist** toggle, and sorting (`Featured`, `Newest`, `Price Low → High`, `Price High → Low`).
-- **Studio Product Cards & Quick-Add:** Displays SKU, status badges (`NEW`, `LOW STOCK`, `SOLD OUT`), GSM & material pill (e.g., `280 GSM · Organic Cotton`), colorway swatch, fit label, wishlist heart toggle, **Quick-View modal**, and **1-click per-size quick-add** (with struck-through sold-out sizes).
-- **Quick-View Modal & Dedicated `/product/[id]` Page:**
-  - Interactive size selector with disabled/struck-through sold-out sizes, low-stock counters, and inline validation warning when adding without choosing a size.
-  - **Interactive Size Guide Modal (`cm`)** with dedicated measurement tables for Tops/Outerwear/Knitwear, Trousers, and One-Size Accessories plus fit architecture notes (`Boxy`, `Relaxed`, `Tailored`).
-  - Complete garment specification sheet (GSM weight, textile composition, fit, origin, and localized care instructions).
+### 1. Storefront, Lookbook Hero & Atelier Index (`/` & `/product/[id]`)
+- **Transparent Overlaid Floating Header + Micro-Bar:** Translucent obsidian glass header (`bg-[#0A0A0B]/70 backdrop-blur-md border-b border-white/10`) beneath a refined top transparency micro-bar, featuring `STOFFWERK`, `ARCHIVE · LOOKBOOK · SIZE GUIDE · ADMIN`, instant `EN / DE` toggle, wishlist counter, and `BAG [0]`.
+- **90vh Full-Bleed Cinematic Editorial Hero:** Full-bleed runway lookbook photograph with sculpted dark vignette transitions, monumental lower-left `STOFFWERK` display lockup, lower-right minimal runway CTAs (`EXPLORE ARCHIVE ↓`, `STUDIO ADMIN ↗`), and **3 interactive "Look Index" tags** (`[01] Chore Jacket`, `[02] Twill Overshirt`, `[03] Wool Trousers`) that open each garment's Quick-View directly from the photograph.
+- **Sticky 260px Atelier Index Sidebar (`lg+`) & Mobile Slide-Over Filter Drawer (`< lg`):** Live search (garment, SKU, fabric, GSM), vertical category index with counts, compact 3×2 size matrix (`XS`, `S`, `M`, `L`, `XL`, `OS`), interactive color swatch palette with live hover colorway readout, `In stock only` toggle, `Saved (N)` filter, sort selector, and `Reset Filters`.
+- **Frameless Asymmetric Gallery & Slide-Up Quick-Add Bar:** Opens with a 2-column featured editorial duo (`FIG. 01`, `FIG. 02`) flowing into a 3-column gallery grid. Garment plates carry only a minimal corner `SKU` and translucent heart icon, revealing a translucent dark glass **Quick-Add Size Bar + Quick View** on hover/focus (always accessible on mobile), paired with ultra-clean 2-line frameless metadata directly on `#0A0A0B`.
+- **60/40 Sticky Split `/product/[id]` Page, Dark Quick-View & Size Guide (`cm`):** High-contrast studio plate paired with a sticky dark purchase column, struck-through/disabled sold-out sizes, inline validation when adding without selecting a size, interactive **`cm` Size Guide modal**, and **3 collapsible technical accordions** (`Fabric & GSM`, `Care & Longevity`, `Shipping & Demo Info`).
 
-### 2. Cart Drawer & Simulated Germany Checkout (`Simulated Demo · No real payment`)
+### 2. Dark Atelier Cart Drawer & Simulated Germany Checkout (`Simulated Demo · No real payment`)
 - **Stock-Aware Bag Lines:** Tracks selected **size + colorway** per line with stock-capped quantity steppers.
-- **Free Shipping Progress Bar:** Live progress toward **€120.00** simulated free DHL GoGreen shipping (`€6.90` below threshold; automatically waived when Click & Collect is chosen).
+- **Electric Cobalt Free Shipping Bar:** Live progress toward **€120.00** simulated free DHL GoGreen shipping (`€6.90` below threshold; automatically waived when Click & Collect is selected).
 - **Demo Promo Code:** Apply **`DEMO10`** for an instant **10% simulated discount**.
 - **6 Simulated German Payment Methods:**
   1. **PayPal** (`DE #1`)
   2. **Wero** (`SEPA Instant`)
-  3. **SEPA-Überweisung** (`Vorkasse` — fictional IBAN `DE00 0000 0000 0000 0000 00` + intentionally non-scannable SVG `Demo GiroCode / EPC-QR`)
+  3. **SEPA-Überweisung** (`Vorkasse` — fictional IBAN `DE00 0000 0000 0000 0000 00` + high-contrast non-scannable SVG `Demo GiroCode / EPC-QR`)
   4. **Klarna / Kauf auf Rechnung** (`30 Tage Demo`)
   5. **Visa / Mastercard · Apple Pay / Google Pay** (`Demo`)
   6. **Click & Collect — Bar / Girocard im Studio** (`0 € Gebühr`)
-- **Instant Local Receipt (`SW-DEMO-XXXX`):** Deducts purchased per-size quantities from local inventory, records the order into `localStorage`, and shows a compact receipt (including SEPA GiroCode summary when SEPA is selected).
+- **Instant Local Receipt (`SW-DEMO-XXXX`):** Deducts purchased per-size quantities from local inventory, records the order into `localStorage`, and renders a dark digital receipt (with SEPA GiroCode summary when SEPA is selected).
 
-### 3. One-Click Studio Admin (`/admin`, No Login Required)
-- **KPI Strip:** Catalog SKUs, total units across all sizes, sold-out size alerts (+ low-stock count), and demo inventory valuation.
-- **Inventory Management Table:** Inline EUR price editing, **per-size stock editors** (`XS`–`XL` / `OS`) with instant storefront sync, **Add / Edit Garment modal** (with built-in studio photo preset picker or custom URL), **2-click safe delete**, **`Export JSON`**, and **`Reset Demo Data`**.
-- **Demo Orders Tab:** Lists all generated `SW-DEMO-XXXX` receipts with selected sizes, colorways, applied promo codes, and simulated payment methods.
+### 3. Linear / Vercel-Style Dark Studio Admin (`/admin`, No Login Required)
+- **Dark Operations KPI Cards (`#121214`):** Catalog SKUs, total units across all sizes, Signal Vermilion sold-out size alerts (+ low-stock count), and Electric Cobalt demo inventory valuation.
+- **Dark Inventory Table:** Inline EUR price editing, **per-size interactive stock chips** (`XS`–`XL` / `OS`, `#EF4444` alerts at `0` stock), **visual stock bars**, **2-click safe delete**, **`Export JSON`**, and **`Reset Demo Data`**.
+- **Right Slide-Over Editor Drawer:** Create or edit any garment inside a sleek right-docked dark slide-over drawer with built-in studio photo preset picker or custom URL.
+- **Demo Orders Tab:** Dark receipt cards for all `SW-DEMO-XXXX` simulated orders with sizes, colorways, promo codes, and payment metadata.
 
 ### 4. Dual-Language (`EN / DE`) & Zero-Backend Persistence
-- Instant `EN / DE` switcher in both header and footer translating the entire UI, product descriptions, fabric/care notes, size guide, admin panel, and currency formatting (`€245.00` vs `245,00 €`).
+- Instant `EN / DE` switcher in header and footer translating the entire UI, product descriptions, fabric/care notes, size guide, admin console, and currency formatting (`€245.00` vs `245,00 €`).
 - SSR-safe client state managed with `localStorage` + React `useSyncExternalStore` (zero hydration mismatches, cross-tab sync, zero backend dependencies).
 
 ---
 
 ## Screenshots
 
-| Storefront Hero (`EN`) | Studio Catalog & Filters (`EN`) |
+| Dark Atelier Hero (`EN`) | Sticky Index Sidebar & Frameless Gallery (`EN`) |
 | :---: | :---: |
 | ![Storefront Hero](docs/screenshots/storefront-hero.png) | ![Storefront Catalog](docs/screenshots/storefront-catalog.png) |
 
-| Product Quick-View Modal | Cart & Simulated DE Checkout (`DEMO10` + SEPA) |
+| Dark Gallery Quick-View Modal | Dark Cart & Simulated DE Checkout (`DEMO10` + SEPA) |
 | :---: | :---: |
 | ![Product Quick-View Modal](docs/screenshots/product-modal.png) | ![Cart & Simulated Checkout](docs/screenshots/cart-checkout.png) |
 
-| One-Click Studio Admin (`/admin`) | German Locale (`DE`) |
+| Dark Studio Admin Console (`/admin`) | German Locale (`DE`) |
 | :---: | :---: |
 | ![Studio Admin Panel](docs/screenshots/admin-panel.png) | ![German Locale View](docs/screenshots/german-locale.png) |
 
-| Mobile Responsive (`390px`) |
+| Mobile Responsive (`390×844`) |
 | :---: |
 | ![Mobile View](docs/screenshots/mobile-view.png) |
 
